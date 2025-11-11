@@ -1,0 +1,1085 @@
+:root {
+  --navy: #19183b;
+  --dark-teal: #708993;
+  --teal: #a1c2bd;
+  --light-teal: #e7f2ef;
+  --ivory: #f5f5f5;
+  --text-color: #333333;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background-color: var(--ivory);
+}
+
+html,
+body,
+#root,
+.appContainer {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.heading {
+  color: var(--navy);
+  text-align: center;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: white;
+  background-color: var(--navy);
+}
+.section {
+  display: grid;
+  grid-template-columns: 300px auto;
+  gap: 1rem;
+  flex: 1;
+  padding: 1rem;
+  align-items: start;
+}
+.newContainer {
+  border: 2px solid var(--dark-teal);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 13em;
+  height: 20em;
+}
+.imageContainer {
+  width: 120px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.imageContainer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.imageContainer .no-image {
+  color: #888;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 1rem;
+}
+.bookContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+
+  align-items: center;
+  align-content: flex-start;
+  justify-content: space-between;
+}
+
+.bookList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+}
+
+.bookDetails {
+  position: relative;
+  border: 2px solid var(--dark-teal);
+  border-radius: 8px;
+  background-color: white;
+  padding: 10px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  justify-content: flex-start;
+  width: 13em;
+  height: 20em;
+  flex-shrink: 0;
+  > button.deleteButton {
+    position: absolute;
+    display: inline-block;
+    align-self: flex-end;
+    background: var(--navy);
+    border: none;
+    border-radius: 0 6px 0 7px;
+    color: white;
+    cursor: pointer;
+    top: 0;
+    right: 0;
+    padding: 0.5em;
+  }
+}
+.title {
+  text-align: center;
+  font-size: 1rem;
+  margin: 0.5rem 0 0.3rem 0;
+}
+
+.author {
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 0.2rem 0;
+  color: var(--dark-teal);
+  font-style: italic;
+}
+
+.publisher {
+  text-align: center;
+  font-size: 0.75rem;
+  margin: 0.1rem 0;
+  color: var(--text-color);
+}
+
+.price {
+  text-align: center;
+  margin: 0.1rem 0 0.3rem 0;
+}
+
+.loanStatus {
+  margin: 0.2rem 0;
+}
+
+/* Controls and Action Buttons */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.editButton {
+  padding: 0.5rem 1rem;
+  background-color: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.editButton:hover:not(:disabled) {
+  background-color: var(--dark-teal);
+}
+
+.editButton:disabled {
+  background-color: #6c757d;
+  color: #adb5bd;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.deleteButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: #dc3545;
+  color: white;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+.deleteButton:disabled {
+  background-color: #6c757d;
+  color: #adb5bd;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.viewDetailsButton {
+  background-color: var(--teal);
+  border: none;
+  border-radius: 5px;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 120px;
+  margin-top: auto;
+  margin-bottom: 0.5rem;
+}
+
+.viewDetailsButton:hover {
+  background-color: var(--dark-teal);
+}
+
+/* Book Detail Page Styles */
+.bookDetailContainer {
+  flex: 1;
+  min-height: calc(100vh - 200px);
+  margin: 1rem 2rem;
+}
+
+.bookDetailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--teal);
+}
+
+.bookDetailHeader p {
+  color: var(--navy);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bookDetailMain {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.bookDetailImageSection {
+  display: flex;
+  justify-content: center;
+}
+
+.bookDetailImage {
+  width: 250px;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+}
+
+.bookDetailImage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.bookDetailImage .no-image {
+  color: #888;
+  font-size: 1rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.bookDetailInfoSection {
+  padding-left: 1rem;
+}
+
+.bookDetailTitle {
+  color: var(--navy);
+  font-size: 2.2rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+}
+
+.bookDetailSubtitle {
+  color: var(--dark-teal);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.4;
+}
+
+.bookDetailInfo {
+  margin: 1.5rem 0;
+}
+
+.bookDetailInfo p {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+.bookDetailInfo strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.bookDetailPrice {
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.bookDetailLoanStatus {
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 2px solid var(--teal);
+}
+
+.bookDetailLoanStatus p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.loaned-text {
+  color: var(--dark-teal);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.loanDetailBorrower,
+.loanDetailDueDate,
+.loanDetailLoanDate {
+  color: var(--text-color);
+}
+
+.bookDetailActions {
+  margin-top: 2rem;
+}
+
+.viewFullDetailsButton {
+  background-color: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.viewFullDetailsButton:hover {
+  background-color: var(--dark-teal);
+}
+
+/* Similar Books Section */
+.similarBooksSection {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--teal);
+}
+
+.similarBooksTitle {
+  color: var(--navy);
+  font-size: 1.5rem;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+.similarBooksLoading,
+.similarBooksError,
+.noSimilarBooks {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-color);
+}
+
+.similarBooksError {
+  color: #dc3545;
+}
+
+.similarBooksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.similarBookCard {
+  display: flex;
+  background: white;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.similarBookCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.similarBookImage {
+  flex-shrink: 0;
+  width: 80px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.similarBookImage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.similarBookImage .no-image {
+  color: #888;
+  font-size: 0.7rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.similarBookInfo {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.similarBookTitle {
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.similarBookSubtitle {
+  color: var(--dark-teal);
+  font-size: 0.8rem;
+  font-style: italic;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.similarBookPrice {
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+}
+
+.similarBookButton {
+  background-color: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.similarBookButton:hover {
+  background-color: var(--dark-teal);
+}
+
+/* Responsive design for book detail page */
+@media (max-width: 768px) {
+  .bookDetailMain {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bookDetailImageSection {
+    text-align: center;
+  }
+
+  .bookDetailImage {
+    width: 200px;
+    height: 280px;
+  }
+
+  .bookDetailInfoSection {
+    padding-left: 0;
+  }
+
+  .bookDetailTitle {
+    font-size: 1.8rem;
+  }
+
+  .similarBooksGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .similarBookCard {
+    flex-direction: column;
+  }
+
+  .similarBookImage {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+.bookClicked {
+  background: var(--light-teal);
+  box-shadow: inset 0 0 20px var(--dark-teal);
+}
+
+.bookLoaned {
+  background: #ffe6e6;
+  border-color: #cc0000;
+  opacity: 0.8;
+}
+
+.loanStatus {
+  color: #cc0000;
+  font-weight: bold;
+  background: #ffcccc;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin: 0.2rem 0;
+}
+
+.loanItem {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem 0;
+}
+
+.loanContent {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.loanImage {
+  flex-shrink: 0;
+}
+
+.loanImage {
+  width: 80px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.loanImage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.loanImage .no-image {
+  color: #888;
+  font-size: 0.7rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.loanDetails {
+  flex: 1;
+}
+
+.loanDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.loanDetails p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.loanDetails p:nth-child(1) {
+  grid-column: 1;
+}
+
+.loanDetails p:nth-child(2) {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.loanDetails p:nth-child(3) {
+  grid-column: 2;
+  text-align: right;
+}
+
+.loanItem hr {
+  margin: 0.5rem 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.returnBookButton {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
+.returnBookButton:hover {
+  background-color: #218838;
+}
+
+.newContainer:hover {
+  background-color: var(--dark-teal);
+  color: white;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  background-color: var(--navy);
+  color: white;
+  padding: 1em;
+  bottom: 0;
+}
+
+/* Dialog styling */
+
+#addBookDialog {
+  border: 2px solid var(--dark-teal);
+  border-radius: 12px;
+  background-color: var(--ivory);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.formLabel {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--navy);
+  background-color: var(--light-teal);
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin: -1rem -1rem 1rem -1rem;
+}
+
+#addBookForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Full width fields that should span both columns */
+.formControls.full-width {
+  grid-column: 1 / -1;
+}
+
+.formControls {
+  display: flex;
+  flex-direction: column;
+}
+
+#addBookForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.required-field::after {
+  content: " *";
+  color: #dc3545;
+  font-weight: bold;
+}
+
+#addBookForm input {
+  padding: 0.75rem;
+  border: 2px solid var(--teal);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: white;
+  color: var(--text-color);
+  min-height: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#addBookForm input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(25, 24, 59, 0.1);
+  background-color: var(--light-teal);
+}
+
+#addBookForm input:hover:not(:focus) {
+  border-color: var(--dark-teal);
+}
+
+#addBookForm input::placeholder {
+  color: var(--dark-teal);
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* Special styling for number inputs */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.formButtons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--teal);
+}
+
+.addBookButton {
+  background-color: var(--dark-teal);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.addBookButton:hover {
+  background-color: var(--navy);
+}
+
+.closeButton {
+  background-color: var(--ivory);
+  color: var(--navy);
+  border: 2px solid var(--dark-teal);
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.closeButton:hover {
+  background-color: var(--light-teal);
+  border-color: var(--navy);
+}
+dialog::backdrop {
+  background: rgba(25, 24, 59, 0.6);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive form design */
+@media (max-width: 768px) {
+  #addBookForm {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .formControls.full-width {
+    grid-column: 1;
+  }
+
+  #addBookDialog {
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .formButtons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .addBookButton,
+  .closeButton {
+    width: 100%;
+  }
+}
+
+/* Preview Section Styling */
+.previewSection {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: white;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.previewSection h4 {
+  color: var(--navy);
+  text-align: center;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--teal);
+  padding-bottom: 0.5rem;
+}
+
+.bookPreview {
+  display: flex;
+  justify-content: center;
+}
+
+.bookPreview .bookDetails {
+  width: 12em;
+  height: 18em;
+  background-color: var(--light-teal);
+  border: 2px solid var(--dark-teal);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bookPreview .imageContainer {
+  width: 120px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.bookPreview .imageContainer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.bookPreview .imageContainer .no-image {
+  color: #888;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.bookPreview .title {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 0.3rem 0;
+}
+
+.bookPreview .author {
+  font-size: 0.8rem;
+  color: var(--dark-teal);
+  margin: 0.2rem 0;
+  font-style: italic;
+}
+
+.bookPreview .publisher {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  margin: 0.2rem 0;
+}
+
+/* Filter Container */
+.filterContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  width: 5em;
+  margin-left: 2rem;
+}
+
+.filterContainer p {
+  font-weight: bold;
+  color: var(--navy);
+  margin: 0;
+}
+
+.filterContainer select {
+  padding: 0.5rem;
+  border: 1px solid var(--dark-teal);
+  border-radius: 4px;
+  background-color: white;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.filterContainer select:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 3px rgba(25, 24, 59, 0.3);
+}
+
+.manageLoansButton {
+  margin: 1rem 2rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--dark-teal);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 200px;
+}
+
+/* Manage Loan Design */
+.manageLoanContainer {
+  margin: 1rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  flex: 1;
+  min-height: calc(100vh - 200px);
+  grid-template-rows: auto 1fr;
+}
+
+.manageLoanHeader {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+}
+
+.manageLoanHeader h1 {
+  color: var(--navy);
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.quitButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: #dc3545;
+  color: white;
+  position: relative;
+}
+
+.quitButton:hover {
+  background-color: #c82333;
+}
+
+.loanFormSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.loanFormSection form {
+  display: grid;
+  gap: 1rem;
+}
+
+.loanFormSection label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.loanFormSection input,
+.loanFormSection select {
+  padding: 0.75rem;
+  border: 1px solid var(--dark-teal);
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: white;
+}
+
+.loanFormSection input:focus,
+.loanFormSection select:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 3px rgba(25, 24, 59, 0.3);
+}
+
+.currentLoansSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.currentLoansSection h2 {
+  color: var(--navy);
+  margin: 0;
+  border-bottom: 2px solid var(--teal);
+  padding-bottom: 0.5rem;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .manageLoanContainer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1rem;
+  }
+
+  .loanDetails {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .loanDetails p:nth-child(3) {
+    text-align: left;
+  }
+
+  .loanContent {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .loanImage {
+    margin-bottom: 1rem;
+  }
+}
